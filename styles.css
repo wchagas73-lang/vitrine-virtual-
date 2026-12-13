@@ -36,3 +36,15 @@
 
 .back-to-niches{display:inline-flex;min-height:44px;padding:10px 14px;margin:0 0 14px;border:1px solid #ddd;border-radius:10px;background:#fff;color:#171717;font-weight:700}
 .product-editor-list{display:grid;gap:10px;margin:14px 0}.product-edit-card{border:1px solid #e5e5e5;border-radius:12px;padding:12px;background:#fff}.product-edit-card summary{font-weight:700;cursor:pointer;min-height:30px}.product-edit-card summary small{display:block;color:#777;font-weight:400;margin-top:4px}.product-edit-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:12px}.product-edit-form label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#555}.product-edit-form input:not([type=file]){width:100%;min-width:0;padding:10px;border:1px solid #ddd;border-radius:8px;color:#171717;background:white}.product-edit-form .mini-photo,.product-edit-form button{grid-column:1/-1}.product-edit-form .mini-photo{width:112px;height:90px}@media(max-width:600px){.product-edit-form{grid-template-columns:1fr}.product-edit-form .mini-photo,.product-edit-form button{grid-column:1}}
+
+/* Categorias da vitrine: imagem circular; fotos dos produtos permanecem quadradas */
+.category-row.category-circles{align-items:flex-start;gap:14px;padding:5px 2px 12px}
+.category-card{flex:0 0 88px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;border:0;background:transparent;color:#171717;white-space:normal;text-align:center}
+.category-circle{width:76px;height:76px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#fff;border:2px solid #e5e5e5}
+.category-circle img{width:100%;height:100%;object-fit:cover;display:block}
+.category-placeholder{font-size:25px;font-weight:800;color:#777}
+.category-circle.category-all{font-size:20px;font-weight:800}
+.category-card strong{font-size:11px;line-height:1.25;max-width:88px;font-weight:700}
+.category-card.active .category-circle{border:3px solid #171717}
+.category-card.active strong{color:#171717}
+@media(max-width:600px){.category-row.category-circles{gap:11px}.category-card{flex-basis:76px}.category-circle{width:66px;height:66px}.category-card strong{font-size:10px;max-width:76px}}
