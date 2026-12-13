@@ -4,9 +4,8 @@ let shop=C.find(x=>x.slug===params.get("loja"))||null, cart=[], activeCat="Todas
 const root=$("#app");
 function escape(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function photoUrl(name,cat,idx){
- const text=(name+" "+cat).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
- const tags=text.replace(/[^a-z0-9 ]/g," ").trim().split(/\\s+/).filter(Boolean).slice(0,7).join(",");
- return "https://loremflickr.com/640/640/"+encodeURIComponent(tags||"product,shopping")+"?lock="+(7000+idx);
+ const seed="vitrine-"+shop.slug+"-"+idx;
+ return "https://picsum.photos/seed/"+encodeURIComponent(seed)+"/640/640";
 }
 function cartSvg(size=26){return '<svg class="cart-svg" width="'+size+'" height="'+size+'" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 5h3l3.1 15.1a2.4 2.4 0 0 0 2.35 1.92h12.1a2.4 2.4 0 0 0 2.3-1.72L29 10H8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="27" r="1.8" fill="currentColor"/><circle cx="24" cy="27" r="1.8" fill="currentColor"/></svg>';}
 function products(){return shop.categories.flatMap((c,ci)=>c[2].map((name,j)=>{const base=({0:39,1:59,2:79,3:99,4:119})[ci]||49;const p=base+j*13+((ci+j)%3)*4;return {id:shop.slug+"-"+ci+"-"+j,name,cat:c[0],emoji:c[1],price:p,old:j===1||j===3?Math.round(p*1.18):null,colors:["Preto","Branco","Azul","Bege"],sizes:["P","M","G","GG"],numbers:["34","35","36","37","38","39","40","41","42","43"],image:photoUrl(name,c[0],ci*20+j),index:ci*20+j};}));}
